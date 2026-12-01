@@ -7,5 +7,7 @@ test('CO-12: searching for "hammer" only shows products with hammer in the name'
   await homePage.goto();
   await homePage.searchFor('hammer');
 
-  await expect.poll(() => homePage.allProductNamesContain('hammer')).toBe(true);
+  await expect(homePage.searchCaption).toContainText('hammer');
+  await expect(homePage.productNames.first()).toContainText(/hammer/i, { timeout: 15_000 });
+  await expect(homePage.productNames.filter({ hasNotText: /hammer/i })).toHaveCount(0);
 });
