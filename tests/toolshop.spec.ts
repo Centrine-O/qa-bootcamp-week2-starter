@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/home-page';
 
 const BASE_URL = 'https://practicesoftwaretesting.com';
 
@@ -8,19 +9,14 @@ test('home page has the expected title', async ({ page }) => {
 });
 
 test('searching for pliers only returns pliers', async ({ page }) => {
-  await page.goto(BASE_URL);
+  const homePage = new HomePage(page);
 
-  await page.getByRole('textbox', { name: 'Search' }).fill('pliers');
-  await page.getByRole('button', { name: 'Search' }).click();
+  await homePage.goto();
+  await homePage.searchFor('pliers');
 
-  const productNames = page.getByRole('heading', { level: 5 });
-
-  await expect
-    .poll(async () => {
-      const names = await productNames.allTextContents();
-      return names.length > 0 && names.every((name) => name.toLowerCase().includes('pliers'));
-    })
-    .toBe(true);
+  await expect(homePage.searchCaption).toContainText('pliers');
+  await expect(homePage.productNames.first()).toContainText(/pliers/i, { timeout: 15_000 });
+  await expect(homePage.productNames.filter({ hasNotText: /pliers/i })).toHaveCount(0);
 });
 
 test('invalid login shows an error message', async ({ page }) => {

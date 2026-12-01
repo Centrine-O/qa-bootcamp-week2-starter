@@ -5,12 +5,14 @@ export class HomePage {
   readonly searchBox: Locator;
   readonly searchButton: Locator;
   readonly productNames: Locator;
+  readonly searchCaption: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
     this.searchButton = page.getByRole('button', { name: 'Search' });
     this.productNames = page.getByRole('heading', { level: 5 });
+    this.searchCaption = page.getByRole('heading', { name: /Searched for:/ });
   }
 
   async goto() {
